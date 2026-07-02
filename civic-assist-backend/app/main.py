@@ -8,6 +8,7 @@ from app.database import Base, engine
 from app.exceptions import register_exception_handlers
 from app.logging import configure_logging, get_logger
 from app.services.config_service import validate_configuration
+from app.config import settings
 
 logger = get_logger(__name__)
 
@@ -39,9 +40,7 @@ configure_logging()
 # Middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-    ],
+    allow_origins=settings.ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

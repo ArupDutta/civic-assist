@@ -7,7 +7,7 @@ except Exception:
 
     # Minimal substitute allowing SettingsConfigDict usage as a plain dict
     SettingsConfigDict = dict
-
+from pydantic import Field
 
 class Settings(BaseSettings):
     """
@@ -26,6 +26,11 @@ class Settings(BaseSettings):
 
     # Default category
     DEFAULT_CATEGORY: str = "Other"
+    
+
+    ALLOWED_ORIGINS: list[str] = Field(
+    default=["http://localhost:5173"]
+)
 
     # Load environment variables from .env
     model_config = SettingsConfigDict(
