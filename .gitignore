@@ -1,0 +1,73 @@
+# =========================================================
+# Civic Assist - Root .gitignore
+# =========================================================
+
+# =========================================================
+# Backend (Python)
+# =========================================================
+
+civic-assist-backend/venv/
+civic-assist-backend/__pycache__/
+civic-assist-backend/*.pyc
+
+# Environment
+civic-assist-backend/.env
+
+# Database
+civic-assist-backend/*.db
+
+# Uploaded Files
+civic-assist-backend/uploads/
+
+# Python Cache
+civic-assist-backend/.pytest_cache/
+civic-assist-backend/.mypy_cache/
+
+# =========================================================
+# Frontend (React / Vite)
+# =========================================================
+
+civic-assist-frontend/node_modules/
+civic-assist-frontend/dist/
+civic-assist-frontend/dist-ssr/
+
+# Environment
+civic-assist-frontend/.env
+civic-assist-frontend/*.local
+
+# =========================================================
+# Logs
+# =========================================================
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# =========================================================
+# IDE / Editor
+# =========================================================
+
+.vscode/
+!.vscode/extensions.json
+
+.idea/
+
+# Visual Studio
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Vim
+*.sw?
+
+# =========================================================
+# Operating System
+# =========================================================
+
+.DS_Store
+Thumbs.db

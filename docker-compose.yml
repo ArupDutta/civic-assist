@@ -1,0 +1,36 @@
+services:
+
+  backend:
+    build:
+      context: ./civic-assist-backend
+
+    container_name: civic-backend
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - ./civic-assist-backend/.env
+
+    volumes:
+      - ./civic-assist-backend/uploads:/app/uploads
+
+    restart: unless-stopped
+
+
+  frontend:
+    build:
+      context: ./civic-assist-frontend
+
+    container_name: civic-frontend
+
+    ports:
+      - "5173:5173"
+
+    env_file:
+      - ./civic-assist-frontend/.env
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
