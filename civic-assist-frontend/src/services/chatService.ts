@@ -20,7 +20,7 @@ export async function sendMessage(
 ): Promise<ChatResponse> {
 
     const response = await api.post<ChatResponse>(
-        "/chat",
+        "/api/chat",
         request
     );
 

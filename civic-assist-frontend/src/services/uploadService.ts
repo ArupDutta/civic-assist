@@ -12,7 +12,7 @@ export async function uploadImage(
     formData.append("file", file);
 
     const response = await api.post<UploadResponse>(
-        "/upload",
+        "/api/upload",
         formData,
         {
             headers: {
